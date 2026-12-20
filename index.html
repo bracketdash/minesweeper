@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minesweeper Helper</title>
+    <meta name="description" content="Copy in a Minesweeper board you're playing elsewhere to see which squares are safe, which are mines, and the best guess when nothing is certain." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
+    <meta name="theme-color" content="#28343f" />
+  </head>
+  <body>
+    <main class="ps-app">
+      <header class="ps-header">
+        <h1>Minesweeper Helper</h1>
+        <div class="ps-header__tools">
+          <ps-help>
+            <h2>How to play Minesweeper</h2>
+            <p>Minesweeper is a classic computer game of sharp logic and the occasional brave guess. Mines are hidden under a field of covered squares, and you uncover every square that is safe.</p>
+            <h3>The board</h3>
+            <p>The field is a grid of covered squares with a set number of mines hidden among them. The standard levels are Beginner (9 × 9 with 10 mines), Intermediate (16 × 16 with 40) and Expert (30 × 16 with 99).</p>
+            <h3>How a turn works</h3>
+            <ul>
+              <li>Open a covered square. If it hides a mine, the game is over.</li>
+              <li>If it's safe, it shows a number from 0 to 8: how many of the eight squares around it, corners included, hide mines.</li>
+              <li>A 0 has no mines around it, so its neighbors open on their own, often clearing a whole patch at once.</li>
+              <li>Put a flag on a square you're sure is a mine, so you don't open it by mistake.</li>
+            </ul>
+            <h3>The goal</h3>
+            <p>Open every square that isn't a mine. You win as soon as only the mines are left covered.</p>
+            <h3>Tips</h3>
+            <ul>
+              <li>If a number has exactly that many covered squares around it, they're all mines. A 1 with only one covered neighbor points right at its mine.</li>
+              <li>If a number already has that many flags around it, every other covered square next to it is safe.</li>
+              <li>Compare neighboring numbers, like a 1 beside a 2 along a wall. The squares they share often show which square is safe.</li>
+            </ul>
+          </ps-help>
+          <ps-theme-toggle></ps-theme-toggle>
+        </div>
+      </header>
+      <div class="ps-container ps-panes">
+        <div class="ps-pane">
+          <p class="ps-lead">Copy in your board as it stands, and see what's safe.</p>
+          <div class="ps-segmented ps-segmented--block levels" id="levels" role="radiogroup" aria-label="Board size">
+            <button type="button" role="radio" data-level="beginner">9 × 9</button>
+            <button type="button" role="radio" data-level="intermediate">16 × 16</button>
+            <button type="button" role="radio" data-level="expert">30 × 16</button>
+          </div>
+          <div class="board-wrap" id="wrap">
+            <div class="board" id="board" aria-label="Minesweeper board"></div>
+          </div>
+        </div>
+        <div class="ps-pane ps-pane--middle">
+          <div class="ps-keys pad" id="pad" aria-label="What the square shows"></div>
+          <p class="ps-hint legend">Tap a square, then what it shows in your game. Or try a <button type="button" class="ps-btn--link" id="random">random board</button>.</p>
+          <section class="ps-panel ps-panel--advice advice" id="advice" aria-live="polite">
+            <p class="ps-answer" id="answer"></p>
+            <p class="why" id="why"></p>
+          </section>
+          <div class="ps-options">
+            <div class="mines-row">
+              <span id="mines-label">Mines</span>
+              <div class="ps-stepper" role="group" aria-labelledby="mines-label">
+                <button type="button" id="fewer" aria-label="Fewer mines"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+                <output id="mines">10</output>
+                <button type="button" id="more" aria-label="More mines"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+              </div>
+            </div>
+            <label>Show the odds on every square <span class="ps-switch"><input type="checkbox" id="show-odds" /></span></label>
+          </div>
+          <div class="tools">
+            <button type="button" id="undo">Undo</button>
+            <button type="button" id="clear">Clear</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
+    <script src="engine.js"></script>
+    <script src="puzzles.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

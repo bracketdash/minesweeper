@@ -1,0 +1,11 @@
+{
+  "name": "minesweeper",
+  "private": true,
+  "description": "Copy in a Minesweeper board you're playing elsewhere to see which squares are safe, which are mines, and the best guess when nothing is certain.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playset": "^1.1.0"
+  }
+}
