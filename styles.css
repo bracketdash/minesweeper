@@ -186,13 +186,6 @@
   margin: 0 auto;
 }
 
-.tools {
-  display: flex;
-  gap: var(--ps-space-2);
-  justify-content: center;
-  margin: var(--ps-space-4) 0 var(--ps-space-2);
-}
-
 /* Larger screens: the pad, advice and settings sit beside the board, and the
    board is never taller than the screen. Below it there's only its tray's
    padding; above it, the header, the lead and the sizes (about 230px all told,
