@@ -207,9 +207,6 @@
 
 #doing { margin-top: var(--ps-space-3); }
 #best { min-width: 200px; }
-.autoplay { align-items: center; display: inline-flex; gap: 6px; }
-.autoplay svg { fill: currentColor; height: 16px; width: 16px; }
-.autoplay[aria-pressed="false"] .stop, .autoplay[aria-pressed="true"] .go { display: none; }
 
 .tally { margin: var(--ps-space-2) 0 0; min-height: 1lh; text-align: center; }
 

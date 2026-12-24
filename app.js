@@ -124,30 +124,24 @@
     return result.safe.reduce((a, b) => (far(b) < far(a) ? b : a));
   }
 
-  let next = 0;
   const newGame = () => change({ level: state.level, mines: state.mines, play: fresh() });
-  const auto = Autoplay($("auto"), {
+  const auto = Playset.autoplay($("auto"), {
     rate: () => window.AnimationSpeed?.rate() ?? 1,
     step() {
       if (!state.play || isOver()) return undefined;
       const mine = result.mines.find((i) => state.cells[i] === COVERED);
       if (mine !== undefined) { flag(mine); return 80; }
       openAt(pick());
-      if (isOver()) {
-        if (again) {
-          clearTimeout(next);
-          next = setTimeout(function go() {
-            if (document.querySelector("dialog[open]")) { next = setTimeout(go, 500); return; }
-            newGame();
-            auto.start();
-          }, 2600);
-        }
-        return undefined;
-      }
+      if (isOver()) return undefined;
       return result.safe.length ? 230 : 900; // time to see that the next one is a guess
     },
+    again: () => again && !!state.play && isOver(),
+    restart() {
+      newGame();
+      history.push(state);
+    },
+    pause: 2600,
     onChange(on) {
-      if (on) clearTimeout(next); // (it also stops by itself at the end, with the next one on its way)
       if (on && !state.play) return;
       if (on && isOver()) newGame();
       else if (on) history.push(state); // Undo goes back to here
@@ -155,9 +149,16 @@
     },
   });
 
+  /** Change to another game; Auto, if it's on, carries on with it. */
+  function renew(change) {
+    const on = auto.on;
+    auto.stop();
+    change();
+    if (on) auto.start();
+  }
+
   function setMode(play) {
     if (play === !!state.play) return;
-    clearTimeout(next);
     auto.stop();
     history.push(state);
     [state, other] = [other && !!other.play === play ? other : normalize({ level: state.level, mines: state.mines, play: play ? fresh() : null }), state];
@@ -354,7 +355,7 @@
     if (b) setMode(b.dataset.mode === "play");
   });
   $("best").addEventListener("click", () => openAt(pick()));
-  $("again").addEventListener("change", (e) => { again = e.target.checked; if (!again) clearTimeout(next); save(); });
+  $("again").addEventListener("change", (e) => { again = e.target.checked; save(); });
   addEventListener("pagehide", save);
 
   padEl.addEventListener("click", (e) => {
@@ -365,18 +366,17 @@
   levelsEl.addEventListener("click", (e) => {
     const b = e.target.closest("[data-level]");
     if (!b || b.dataset.level === state.level) return;
-    change({ level: b.dataset.level, mines: LEVELS[b.dataset.level].mines, play: state.play && fresh() });
+    renew(() => change({ level: b.dataset.level, mines: LEVELS[b.dataset.level].mines, play: state.play && fresh() }));
   });
 
   // Once a game's mines are laid, another number of them means another game.
-  const setMines = (mines) => change(state.play ? { level: state.level, mines, play: fresh() } : { ...state, mines });
+  const setMines = (mines) => renew(() => change(state.play ? { level: state.level, mines, play: fresh() } : { ...state, mines }));
   $("fewer").addEventListener("click", () => setMines(state.mines - 1));
   $("more").addEventListener("click", () => setMines(state.mines + 1));
   oddsEl.addEventListener("change", () => { draw(); save(); });
 
   $("undo").addEventListener("click", () => {
     if (!history.canUndo()) return;
-    clearTimeout(next);
     auto.stop();
     const wasOver = isOver(), won = isWon();
     if (wasOver && history.list[history.list.length - 1].play) count(won, -1); // that game isn't finished after all
@@ -388,8 +388,7 @@
   });
 
   $("clear").addEventListener("click", () => {
-    clearTimeout(next);
-    if (state.play) newGame(); else change({ ...state, cells: state.cells.map(() => COVERED) });
+    if (state.play) renew(newGame); else change({ ...state, cells: state.cells.map(() => COVERED) });
   });
 
   // A board from the middle of a real game, the size picked, with its usual mines.
