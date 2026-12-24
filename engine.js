@@ -210,7 +210,33 @@
     expert: { name: "Expert", rows: 16, cols: 30, mines: 99 },
   };
 
-  const api = { COVERED, FLAG, LEVELS, analyze, logChoose };
+  /* ---------- a game to play here ---------- */
+
+  /**
+   * Lay the mines once the first square is picked, so it's always a 0 and opens
+   * a patch (or at least isn't a mine, when there are too many to leave it room).
+   */
+  function lay(rows, cols, mines, first, rng = Math.random) {
+    const N = rows * cols, clear = new Set([first, ...Grid.neighbors(rows, cols).around[first]]);
+    let pool = Array.from({ length: N }, (_, i) => i).filter((i) => !clear.has(i));
+    if (pool.length < mines) pool = Array.from({ length: N }, (_, i) => i).filter((i) => i !== first);
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    return pool.slice(0, mines).sort((a, b) => a - b);
+  }
+
+  /** Open a square that isn't a mine, and everything around each 0. Returns the new cells. */
+  function open(rows, cols, cells, hidden, square) {
+    const near = Grid.neighbors(rows, cols).around, mine = new Set(hidden), out = cells.slice(), todo = [square];
+    while (todo.length) {
+      const i = todo.pop();
+      if (out[i] >= 0) continue;
+      out[i] = near[i].filter((j) => mine.has(j)).length;
+      if (!out[i]) todo.push(...near[i].filter((j) => out[j] < 0));
+    }
+    return out;
+  }
+
+  const api = { COVERED, FLAG, LEVELS, analyze, logChoose, lay, open };
   root.MinesweeperHelper = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

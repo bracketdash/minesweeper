@@ -198,3 +198,47 @@
     max-width: calc((100dvh / var(--ps-zoom) - 262px) * var(--cols) / var(--rows) + 12px);
   }
 }
+
+/* ---------- a game played here ---------- */
+
+[data-for][hidden] { display: none; }
+
+.modes { margin-bottom: var(--ps-space-3); }
+
+#doing { margin-top: var(--ps-space-3); }
+#best { min-width: 200px; }
+.autoplay { align-items: center; display: inline-flex; gap: 6px; }
+.autoplay svg { fill: currentColor; height: 16px; width: 16px; }
+.autoplay[aria-pressed="false"] .stop, .autoplay[aria-pressed="true"] .go { display: none; }
+
+.tally { margin: var(--ps-space-2) 0 0; min-height: 1lh; text-align: center; }
+
+/* As tall for one line as for two, so the settings below stay put while it plays. */
+.advice.steady { min-height: 118px; }
+
+.playing { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+
+/* An opening spreads out from the square that was picked (app.js sets the delays). */
+.playing .sq.open { animation: uncover 160ms backwards; }
+
+@keyframes uncover {
+  from { background: var(--ps-surface-4); color: transparent; transform: scale(0.86); }
+}
+
+.sq.boom,
+.sq.covered.boom { animation: boom 420ms; background: var(--ps-danger); box-shadow: none; }
+
+@keyframes boom {
+  30% { transform: scale(1.5); z-index: 2; }
+}
+
+/* A flag on a square that had no mine. */
+.sq.wrong { opacity: 0.45; }
+
+@media (prefers-reduced-motion: reduce) {
+  .playing .sq.open, .sq.boom, .sq.covered.boom { animation: none; }
+}
+
+@media (min-width: 960px) {
+  #doing { margin-top: 0; }
+}

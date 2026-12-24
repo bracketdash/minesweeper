@@ -8,7 +8,7 @@
     <link rel="icon" href="https://bracketdash.github.io/hatchlings/images/egg.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
     <link rel="stylesheet" href="https://bracketdash.github.io/hatchlings/plugs.css" />
-    <link rel="stylesheet" href="styles.css?v=fbf9ef78" />
+    <link rel="stylesheet" href="styles.css?v=e6e574c4" />
     <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
     <meta name="theme-color" content="#28343f" />
   </head>
@@ -32,6 +32,12 @@
               <li>A 0 has no mines around it, so its neighbors open on their own, often clearing a whole patch at once.</li>
               <li>Put a flag on a square you're sure is a mine, so you don't open it by mistake.</li>
             </ul>
+            <h3>Using this page</h3>
+            <ul>
+              <li><b>Help with my game</b> is for a game somewhere else: copy in the board, and it shows what's safe.</li>
+              <li><b>Play here</b> lays the mines for you. Green squares are safe and red ones are mines, and the blue button opens the best square.</li>
+              <li><b>Auto</b> plays the whole game by itself. It never opens a square it knows is a mine, but some boards need a guess.</li>
+            </ul>
             <h3>The goal</h3>
             <p>Open every square that isn't a mine. You win as soon as only the mines are left covered.</p>
             <h3>Tips</h3>
@@ -46,7 +52,12 @@
       </header>
       <div class="ps-container ps-panes">
         <div class="ps-pane">
-          <p class="ps-lead">Copy in your board as it stands, and see what's safe.</p>
+          <div class="ps-segmented ps-segmented--block modes" id="modes" role="radiogroup" aria-label="What to do">
+            <button type="button" role="radio" data-mode="copy">Help with my game</button>
+            <button type="button" role="radio" data-mode="play">Play here</button>
+          </div>
+          <p class="ps-lead" data-for="copy">Copy in your board as it stands, and see what's safe.</p>
+          <p class="ps-lead" data-for="play" hidden>Tap a square to open it. Hold, or right-click, to flag.</p>
           <div class="ps-segmented ps-segmented--block levels" id="levels" role="radiogroup" aria-label="Board size">
             <button type="button" role="radio" data-level="beginner">9 × 9</button>
             <button type="button" role="radio" data-level="intermediate">16 × 16</button>
@@ -57,8 +68,15 @@
           </div>
         </div>
         <div class="ps-pane ps-pane--middle">
-          <div class="ps-keys pad" id="pad" role="group" aria-label="What the square shows"></div>
-          <p class="ps-hint legend">Tap a square, then what it shows in your game. Or try a <button type="button" class="ps-btn--link" id="random">random board</button>.</p>
+          <div data-for="play" hidden>
+            <div class="ps-row" id="doing">
+              <button type="button" class="ps-btn--primary" id="best"></button>
+              <button type="button" id="auto" title="Keep opening the best square"></button>
+            </div>
+            <p class="ps-hint tally" id="tally"></p>
+          </div>
+          <div class="ps-keys pad" id="pad" role="group" aria-label="What the square shows" data-for="copy"></div>
+          <p class="ps-hint legend" data-for="copy">Tap a square, then what it shows in your game. Or try a <button type="button" class="ps-btn--link" id="random">random board</button>.</p>
           <section class="ps-panel ps-panel--advice advice" id="advice" aria-live="polite">
             <p class="ps-answer" id="answer"></p>
             <p class="why" id="why"></p>
@@ -73,6 +91,7 @@
               </div>
             </div>
             <label>Show the odds on every square <span class="ps-switch"><input type="checkbox" id="show-odds" /></span></label>
+            <label data-for="play" hidden>Start another when it's over <span class="ps-switch"><input type="checkbox" id="again" /></span></label>
           </div>
           <div class="ps-row">
             <button type="button" id="undo">Undo</button>
@@ -97,8 +116,10 @@
     </main>
     <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
-    <script src="engine.js?v=0a1f7841"></script>
+    <script src="engine.js?v=a8a7ce62"></script>
     <script src="puzzles.js?v=404976a2"></script>
-    <script src="app.js?v=4c340d4e"></script>
+    <script src="https://bracketdash.github.io/hatchlings/speed.js"></script>
+    <script src="autoplay.js?v=c1dc20a0"></script>
+    <script src="app.js?v=415f9659"></script>
   </body>
 </html>

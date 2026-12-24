@@ -169,6 +169,28 @@ section("The random boards", () => {
   }
 });
 
+section("A game played here", () => {
+  for (const L of Object.values(M.LEVELS)) {
+    const rng = Random.seeded(L.cols);
+    let laid = true, opened = true;
+    for (let g = 0; g < 200; g++) {
+      const first = Math.floor(rng() * L.rows * L.cols), hidden = M.lay(L.rows, L.cols, L.mines, first, rng), mine = new Set(hidden);
+      if (mine.size !== L.mines || [first, ...around(L.rows, L.cols, first)].some((i) => mine.has(i))) laid = false;
+      const cells = M.open(L.rows, L.cols, new Array(L.rows * L.cols).fill(COVERED), hidden, first);
+      // Every number is right, no mine is open, and nothing beside a 0 is left covered.
+      cells.forEach((v, i) => {
+        if (v === COVERED) return;
+        const near = around(L.rows, L.cols, i);
+        if (mine.has(i) || v !== near.filter((j) => mine.has(j)).length || (!v && near.some((j) => cells[j] === COVERED))) opened = false;
+      });
+      if (cells[first] !== 0) opened = false;
+    }
+    check(`${L.name}: the right number of mines, clear of the first square`, laid);
+    check(`${L.name}: opening it opens the whole patch, and only that`, opened);
+  }
+  check("too many mines to leave a patch: still not on the first square", Array.from({ length: 50 }, () => M.lay(9, 9, 80, 40)).every((h) => h.length === 80 && !h.includes(40)));
+});
+
 section("Playing whole games", () => {
   // Play by the advice, on each size, timing every look; a lost game is just bad luck.
   for (const [key, games] of [["beginner", 30], ["intermediate", 10], ["expert", 6]]) {
