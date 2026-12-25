@@ -8,7 +8,7 @@
     <link rel="icon" href="https://bracketdash.github.io/hatchlings/images/egg.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@^1.4/playset.css" />
     <link rel="stylesheet" href="https://bracketdash.github.io/hatchlings/plugs.css" />
-    <link rel="stylesheet" href="styles.css?v=2cc40837" />
+    <link rel="stylesheet" href="styles.css?v=ae022322" />
     <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
     <meta name="theme-color" content="#28343f" />
   </head>
@@ -34,7 +34,7 @@
             </ul>
             <h3>Using this page</h3>
             <ul>
-              <li><b>Play here</b> lays the mines for you. Green squares are safe and red ones are mines, and the blue button opens the best square.</li>
+              <li><b>Play here</b> lays the mines for you. Green squares are safe and red ones are mines, and the blue button opens the best square. Turn off <b>Show hints</b> to work it out yourself.</li>
               <li><b>Help with my game</b> is for a game somewhere else: copy in the board, and it shows what's safe.</li>
               <li><b>Auto</b> plays the whole game by itself. It never opens a square it knows is a mine, but some boards need a guess.</li>
             </ul>
@@ -90,7 +90,8 @@
                 <button type="button" id="more" aria-label="More mines"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
               </div>
             </div>
-            <label>Show the odds on every square <span class="ps-switch"><input type="checkbox" id="show-odds" /></span></label>
+            <label data-for="play" hidden>Show hints <span class="ps-switch"><input type="checkbox" id="hints" /></span></label>
+            <label id="odds-row">Show the odds on every square <span class="ps-switch"><input type="checkbox" id="show-odds" /></span></label>
             <label data-for="play" hidden>Start another when it's over <span class="ps-switch"><input type="checkbox" id="again" /></span></label>
           </div>
           <div class="ps-row">
@@ -119,6 +120,6 @@
     <script src="engine.js?v=57da580a"></script>
     <script src="puzzles.js?v=404976a2"></script>
     <script src="https://bracketdash.github.io/hatchlings/speed.js"></script>
-    <script src="app.js?v=6a3d1839"></script>
+    <script src="app.js?v=cbcee2cb"></script>
   </body>
 </html>

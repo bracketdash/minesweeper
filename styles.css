@@ -201,7 +201,7 @@
 
 /* ---------- a game played here ---------- */
 
-[data-for][hidden] { display: none; }
+[data-for][hidden], #best[hidden], #odds-row[hidden] { display: none; }
 
 .modes { margin-bottom: var(--ps-space-3); }
 

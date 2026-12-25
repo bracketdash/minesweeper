@@ -4,7 +4,7 @@ Play Minesweeper with advice at your side: which squares are safe to open, which
 
 1. Go here: https://bracketdash.github.io/minesweeper/
 2. Pick the board: 9 × 9 (Beginner, 10 mines), 16 × 16 (Intermediate, 40) or 30 × 16 (Expert, 99). Change the number of mines with − and + if you like.
-3. **Play here** has a game ready for you. Tap a square to open it, and press and hold (or right-click, or press F) to flag one. The first square is always safe. The same advice shows, and the blue button opens the best square. Undo works even after a mine goes off.
+3. **Play here** has a game ready for you. Tap a square to open it, and press and hold (or right-click, or press F) to flag one. The first square is always safe. The same advice shows, and the blue button opens the best square. Undo works even after a mine goes off. Turn off **Show hints** to work it out yourself.
 4. Playing somewhere else? Tap **Help with my game**, then tap a square and what it shows in your game: a number from 0 to 8, a flag, or still covered. On a keyboard, the arrow keys move, digits enter numbers, F flags, and Backspace, Delete or . covers a square again.
 5. Or try a random board: one from the middle of a real game, the size you picked.
 6. The advice updates as you go. Green squares are safe to open and red ones are certainly mines. When nothing is certain, the best guess is ringed, with its chance of being a mine. Turn on *Show the odds on every square* to see every covered square's chance.

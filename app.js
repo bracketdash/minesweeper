@@ -37,9 +37,12 @@
   let result = null;
   let other = null;   // the board in the other mode, to go back to
   let again = false;  // start another game when one ends
+  let hints = true;   // show the advice in a game played here
   let record = {};    // games played here: { "expert:99": [won, played] }
 
   const size = () => LEVELS[state.level];
+  /** Whether to give advice: always with a game from somewhere else, and while Auto shows how it's done. */
+  const advising = () => !state.play || hints || auto.on;
 
   function load() {
     const saved = Playset.store.read(STORAGE_KEY);
@@ -52,11 +55,12 @@
     oddsEl.checked = !!saved.showOdds;
     other = saved.other ? normalize(saved.other) : null;
     again = saved.again === true;
+    hints = saved.hints !== false;
     for (const [k, v] of Object.entries(saved.record || {})) if (Array.isArray(v) && v.length === 2 && v.every((n) => Number.isInteger(n) && n >= 0)) record[k] = v;
   }
 
   function save() {
-    Playset.store.write(STORAGE_KEY, { state, history: history.list, showOdds: oddsEl.checked, other, again, record }, { shrink: () => history.halve() });
+    Playset.store.write(STORAGE_KEY, { state, history: history.list, showOdds: oddsEl.checked, other, again, hints, record }, { shrink: () => history.halve() });
   }
 
   function change(next) {
@@ -205,14 +209,14 @@
     if (state.play && state.play.boom === i) return `${where}: the mine that went off`;
     if (v === FLAG) return `${where}: flagged`;
     if (v >= 0) return `${where}: ${v}`;
-    if (!result || !result.ok) return `${where}: covered`;
+    if (!result || !result.ok || !advising()) return `${where}: covered`;
     const p = result.odds[i];
     return `${where}: covered, ${p < 1e-9 ? "safe" : p > 1 - 1e-9 ? "a mine" : `${pct(p)}% chance of a mine`}`;
   }
 
   function draw() {
     build();
-    const { cells, play } = state, { cols } = size(), over = isOver();
+    const { cells, play } = state, { cols } = size(), over = isOver(), told = advising() && !over && !!result && result.ok;
     const mine = new Set(play && play.boom >= 0 ? play.hidden : []); // shown once one goes off
     boardEl.classList.toggle("playing", !!play);
     squares.forEach((el, i) => { if (cells[i] < 0) el.style.animationDelay = ""; });
@@ -221,9 +225,9 @@
       squares[i].style.animationDelay = `${Math.round((far * 22) / (window.AnimationSpeed?.rate() ?? 1))}ms`;
     }
     opened = [];
-    const safe = new Set(result && result.ok && !over ? result.safe : []);
-    const sure = new Set(result && result.ok && !over ? result.mines : []);
-    const best = result && result.ok && !over && !result.safe.length ? result.best : -1;
+    const safe = new Set(told ? result.safe : []);
+    const sure = new Set(told ? result.mines : []);
+    const best = told && !result.safe.length ? result.best : -1;
     squares.forEach((el, i) => {
       const v = cells[i];
       el.className = "ps-plain sq" + (v === COVERED ? " covered" : v === FLAG ? " covered flagged" : " open");
@@ -238,7 +242,7 @@
       if (mine.has(i) && v !== FLAG) el.innerHTML = MINE_SVG;
       else if (v === FLAG) el.innerHTML = FLAG_SVG;
       else if (v > 0) el.textContent = v;
-      else if (v === COVERED && oddsEl.checked && !over && result && result.ok && !safe.has(i) && !sure.has(i)) el.innerHTML = `<small>${pct(result.odds[i])}</small>`;
+      else if (v === COVERED && oddsEl.checked && told && !safe.has(i) && !sure.has(i)) el.innerHTML = `<small>${pct(result.odds[i])}</small>`;
       else el.textContent = "";
       el.setAttribute("aria-label", describe(i));
     });
@@ -251,11 +255,14 @@
     document.querySelectorAll("[data-for]").forEach((el) => { el.hidden = (el.dataset.for === "play") !== !!play; });
     $("modes").querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-checked", String((b.dataset.mode === "play") === !!play)));
     $("again").checked = again;
+    $("hints").checked = hints;
+    $("odds-row").hidden = !!play && !hints;
     $("advice").classList.toggle("steady", !!play);
     $("advice").setAttribute("aria-live", auto.on ? "off" : "polite");
     if (play) {
       const tally = record[recordKey()], where = (i) => `row ${Math.floor(i / cols) + 1}, column ${(i % cols) + 1}`;
       $("best").textContent = isWon() ? "Cleared!" : over ? "Boom!" : `Open ${where(pick())}`;
+      $("best").hidden = !hints;
       $("best").disabled = over || auto.on;
       $("tally").textContent = tally && tally[1] ? `Won ${tally[0]} of ${tally[1]} ${tally[1] === 1 ? "game" : "games"} with ${state.mines} mines` : "";
     }
@@ -282,6 +289,12 @@
     if (play && !play.hidden) {
       answer.textContent = "Open any square to start";
       why.textContent = "The first one is always safe, and so is everything around it.";
+      return;
+    }
+    if (!advising()) {
+      const left = state.mines - state.cells.filter((v) => v === FLAG).length;
+      answer.textContent = left < 0 ? "More flags than mines" : `${left} ${left === 1 ? "mine" : "mines"} left`;
+      why.textContent = "Not counting the ones you've flagged.";
       return;
     }
     if (!result.ok) {
@@ -359,6 +372,7 @@
   });
   $("best").addEventListener("click", () => openAt(pick()));
   $("again").addEventListener("change", (e) => { again = e.target.checked; save(); });
+  $("hints").addEventListener("change", (e) => { hints = e.target.checked; draw(); save(); });
   addEventListener("pagehide", save);
 
   padEl.addEventListener("click", (e) => {
