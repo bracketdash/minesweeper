@@ -1,4 +1,4 @@
-// Minesweeper Helper checks. Run with: npm test, or node tests/engine.test.js
+// Minesweeper checks. Run with: npm test, or node tests/engine.test.js
 // The odds are checked against a plain count written here from scratch: try
 // every way to put the unflagged mines among the covered squares, keep the
 // ways every number agrees with, and count how often each square has a mine.

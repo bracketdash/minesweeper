@@ -1,13 +1,13 @@
-# Minesweeper Helper
+# Minesweeper
 
-For a game of Minesweeper you're playing somewhere else: copy in what your board shows, and the helper says which squares are safe to open, which are certainly mines, and, when nothing is certain, the best square to guess. Or play a game here, or let it play one by itself.
+Play Minesweeper with advice at your side: which squares are safe to open, which are certainly mines, and, when nothing is certain, the best square to guess. It can help with a game you're playing somewhere else too, or play one by itself.
 
 1. Go here: https://bracketdash.github.io/minesweeper/
-2. Pick the board: 9 × 9 (Beginner, 10 mines), 16 × 16 (Intermediate, 40) or 30 × 16 (Expert, 99). Change the number of mines with − and + if your game uses another.
-3. Tap a square, then what it shows in your game: a number from 0 to 8, a flag, or still covered. On a keyboard, the arrow keys move, digits enter numbers, F flags, and Backspace, Delete or . covers a square again.
-4. Or try a random board: one from the middle of a real game, the size you picked.
-5. The advice updates as you go. Green squares are safe to open and red ones are certainly mines. When nothing is certain, the best guess is ringed, with its chance of being a mine. Turn on *Show the odds on every square* to see every covered square's chance.
-6. Tap **Play here** for a game with mines of its own. Tap a square to open it, and press and hold (or right-click, or press F) to flag one. The first square is always safe. The same advice shows, and the blue button opens the best square. Undo works even after a mine goes off.
+2. Pick the board: 9 × 9 (Beginner, 10 mines), 16 × 16 (Intermediate, 40) or 30 × 16 (Expert, 99). Change the number of mines with − and + if you like.
+3. **Play here** has a game ready for you. Tap a square to open it, and press and hold (or right-click, or press F) to flag one. The first square is always safe. The same advice shows, and the blue button opens the best square. Undo works even after a mine goes off.
+4. Playing somewhere else? Tap **Help with my game**, then tap a square and what it shows in your game: a number from 0 to 8, a flag, or still covered. On a keyboard, the arrow keys move, digits enter numbers, F flags, and Backspace, Delete or . covers a square again.
+5. Or try a random board: one from the middle of a real game, the size you picked.
+6. The advice updates as you go. Green squares are safe to open and red ones are certainly mines. When nothing is certain, the best guess is ringed, with its chance of being a mine. Turn on *Show the odds on every square* to see every covered square's chance.
 7. **Auto** plays the whole game: it flags every certain mine, opens what's safe, and guesses only when it has to. Turn on *Start another when it's over* to keep it going. The line under the buttons counts the wins.
 
 If the numbers can't all be true at once (a typo, say, or the wrong number of mines), the advice turns red and says so. Undo goes back a step, Clear covers every square, and the board is saved in your browser. On a phone, the 30 × 16 board scrolls sideways; on a big screen, the pad sits beside the board, and every board fits the window's height.

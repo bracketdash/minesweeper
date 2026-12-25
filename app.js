@@ -1,4 +1,4 @@
-/* Minesweeper Helper: the page. The odds are worked out in engine.js. */
+/* Minesweeper: the page. The odds are worked out in engine.js. */
 (() => {
   "use strict";
   const M = window.MinesweeperHelper;
@@ -43,7 +43,10 @@
 
   function load() {
     const saved = Playset.store.read(STORAGE_KEY);
-    if (!saved || typeof saved !== "object") return;
+    if (!saved || typeof saved !== "object") {
+      state = normalize({ level: state.level, mines: state.mines, play: fresh() }); // a first visit starts with a game to play
+      return;
+    }
     state = normalize(saved.state);
     history = Playset.store.history(HISTORY_LIMIT, saved.history, normalize);
     oddsEl.checked = !!saved.showOdds;

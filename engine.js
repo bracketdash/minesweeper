@@ -1,4 +1,4 @@
-/* Minesweeper Helper: the odds, with no page code, so the tests can load it.
+/* Minesweeper: the odds, with no page code, so the tests can load it.
 
    A board is `rows` × `cols` squares, numbered row by row from the top left.
    Each square in `cells` is COVERED (-1), FLAG (-2, a mine the player has
