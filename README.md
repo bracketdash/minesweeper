@@ -14,7 +14,7 @@ If the numbers can't all be true at once (a typo, say, or the wrong number of mi
 
 ## How it works
 
-The helper counts every way the mines could be laid that fits what you've entered: each number, the flags (taken as mines), and the total. A square's chance is the share of those ways that put a mine on it.
+The page counts every way the mines could be laid that fits what you've entered: each number, the flags (taken as mines), and the total. A square's chance is the share of those ways that put a mine on it.
 
 There can be far too many ways to list, so it counts them in pieces. Covered squares beside a number are grouped with the others that share a number with them; each group is counted on its own, by going through its squares in order and remembering, for each situation (how many mines each number still waiting has so far), how many ways the rest can go. Covered squares away from every number all look alike: whatever mines the groups leave over are spread among them, in C(squares, mines) ways. Even a 30 × 16 board takes a few milliseconds, and a made-up one with long stripes of numbers well under a second.
 
@@ -22,7 +22,7 @@ The random boards (10 of each size, in `puzzles.js`) come from real games: mines
 
 When nothing is certain, the best guess is the square least likely to be a mine. Of equally likely squares, it picks the one with the fewest covered neighbors, which is likeliest to open more of the board: on a fresh board, a corner.
 
-In a game played here, the helper sees only what you see: where the mines are never goes into the odds. Your flags don't either, so a flag in the wrong place can't lead it astray, and a flagged square that's safe is ringed in green.
+In a game played here, the advice sees only what you see: where the mines are never goes into the odds. Your flags don't either, so a flag in the wrong place can't lead it astray, and a flagged square that's safe is ringed in green.
 
 Playing by its own advice, it wins about 96 in 100 games on 9 × 9, 87 on 16 × 16 and 51 on 30 × 16. That's helped by the first square, which always opens a patch.
 
