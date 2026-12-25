@@ -147,7 +147,7 @@
 
 /* The advice, then the settings. */
 .advice {
-  margin-top: var(--ps-space-5);
+  margin-top: var(--ps-space-3);
 }
 
 .advice .why {
@@ -191,7 +191,7 @@
    padding; above it, the header, the lead and the sizes (about 230px all told,
    in the column's own zoomed pixels). */
 @media (min-width: 960px) {
-  .ps-pane > .pad { margin-top: 0; }
+  .ps-pane > .advice { margin-top: 0; }
 
   .board-wrap {
     margin: 0 auto;
