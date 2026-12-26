@@ -133,7 +133,6 @@
 
   const newGame = () => change({ level: state.level, mines: state.mines, play: fresh() });
   const auto = Playset.autoplay($("auto"), {
-    rate: () => window.AnimationSpeed?.rate() ?? 1,
     step() {
       if (!state.play || isOver()) return undefined;
       const mine = result.mines.find((i) => state.cells[i] === COVERED);
@@ -155,14 +154,6 @@
       update();
     },
   });
-
-  /** Change to another game; Auto, if it's on, carries on with it. */
-  function renew(change) {
-    const on = auto.on;
-    auto.stop();
-    change();
-    if (on) auto.start();
-  }
 
   function setMode(play) {
     if (play === !!state.play) return;
@@ -222,7 +213,7 @@
     squares.forEach((el, i) => { if (cells[i] < 0) el.style.animationDelay = ""; });
     for (const i of opened) {
       const far = Math.hypot((i % cols) - (last % cols), Math.floor(i / cols) - Math.floor(last / cols));
-      squares[i].style.animationDelay = `${Math.round((far * 22) / (window.AnimationSpeed?.rate() ?? 1))}ms`;
+      squares[i].style.animationDelay = `${Math.round((far * 22) / Playset.speed.rate())}ms`;
     }
     opened = [];
     const safe = new Set(told ? result.safe : []);
@@ -383,11 +374,11 @@
   levelsEl.addEventListener("click", (e) => {
     const b = e.target.closest("[data-level]");
     if (!b || b.dataset.level === state.level) return;
-    renew(() => change({ level: b.dataset.level, mines: LEVELS[b.dataset.level].mines, play: state.play && fresh() }));
+    auto.renew(() => change({ level: b.dataset.level, mines: LEVELS[b.dataset.level].mines, play: state.play && fresh() }));
   });
 
   // Once a game's mines are laid, another number of them means another game.
-  const setMines = (mines) => renew(() => change(state.play ? { level: state.level, mines, play: fresh() } : { ...state, mines }));
+  const setMines = (mines) => auto.renew(() => change(state.play ? { level: state.level, mines, play: fresh() } : { ...state, mines }));
   $("fewer").addEventListener("click", () => setMines(state.mines - 1));
   $("more").addEventListener("click", () => setMines(state.mines + 1));
   oddsEl.addEventListener("change", () => { draw(); save(); });
@@ -405,7 +396,7 @@
   });
 
   $("clear").addEventListener("click", () => {
-    if (state.play) renew(newGame); else change({ ...state, cells: state.cells.map(() => COVERED) });
+    if (state.play) auto.renew(newGame); else change({ ...state, cells: state.cells.map(() => COVERED) });
   });
 
   // A board from the middle of a real game, the size picked, with its usual mines.
